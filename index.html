@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Space Plasma Physics — Muhammad Muzammil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#0f2040; --ink:#101828; --muted:#5b6577; --line:#e3ded3;
+    --navy:#0f2040; --amber:#e9a426; --amber-dark:#b7790a; --teal:#0e7c6b; --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1526; --surface:#13233f; --surface2:#0a162e; --ink:#eef2f7; --muted:#a8b3c2; --line:#243656; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  button,[role="button"]{min-height:2.25rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em}
+  .mark{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:18px}
+  @media (prefers-color-scheme: dark){.mark{background:var(--amber);color:#111}}
+  .navlinks{display:flex;gap:6px;flex-wrap:wrap}
+  .navlinks a{text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 12px;border-radius:999px}
+  .navlinks a:hover{background:var(--surface)}
+  .navlinks a.active{background:var(--surface)}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 18px;border:1px solid var(--line);background:var(--surface)}
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){.btn.primary{background:var(--amber);color:#111;border-color:var(--amber)}}
+  .btn.amber{background:var(--amber);color:#171200;border-color:var(--amber)}
+  /* hero */
+  .hero{padding:56px 0 28px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:14px 0 16px;max-width:860px}
+  h1 em{font-style:normal;color:var(--amber-dark)}
+  @media (prefers-color-scheme: dark){h1 em{color:var(--amber)}}
+  .lede{font-size:1.18rem;color:var(--muted);max-width:720px;margin:0}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  /* sections */
+  section{padding:34px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+  h2{font-size:1.9rem;letter-spacing:-.03em;line-height:1.1;margin:0}
+  .sec-head p{color:var(--muted);margin:6px 0 0;max-width:560px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .panel h3{margin:0 0 12px}
+  .panel ul{margin:0;padding-left:18px;color:var(--muted)}
+  .panel li{margin:6px 0}
+  .panel li b{color:var(--ink)}
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .fact .label{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .fact p{margin:8px 0 0;font-weight:600;line-height:1.45}
+  .fact p span{display:block;font-weight:400;color:var(--muted);font-size:.92rem}
+  /* findings */
+  .findings{counter-reset:f;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .findings li{counter-increment:f;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px 64px;position:relative}
+  .findings li::before{content:counter(f,decimal-leading-zero);position:absolute;left:20px;top:20px;font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--teal);font-size:1rem}
+  .findings li b{display:block;margin-bottom:4px}
+  .findings li p{margin:0;color:var(--muted)}
+  /* figures */
+  .figgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  figure img{display:block;width:100%;height:auto;background:#fff}
+  figcaption{padding:16px 18px;font-size:.94rem;color:var(--muted)}
+  figcaption b{color:var(--ink)}
+  /* callout */
+  .callout{background:var(--navy);color:#fff;border-radius:22px;padding:28px}
+  @media (prefers-color-scheme: dark){.callout{background:#162a4d}}
+  .callout h2{color:#fff}
+  .callout p{color:#cbd6e6;margin:10px 0 0;max-width:720px}
+  .callout .btn{margin-top:20px}
+  footer{padding:26px 0 36px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{font-weight:600}
+  @media (max-width:760px){
+    .facts,.figgrid{grid-template-columns:1fr}
+    .navlinks{display:none}
+    .hero{padding-top:34px}
+    .nav{padding:10px 0}
+    .brand{font-size:.95rem}
+    .mark{width:32px;height:32px;font-size:15px}
+    header .btn{padding:8px 12px;font-size:.88rem;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="mark">∑</div><span>Muhammad Muzammil</span></div>
+    <nav class="navlinks" aria-label="Portfolio">
+      <a href="https://muzammil43.github.io/interactive-math-lessons/">Math Portfolio</a><a href="index.html" class="active">Research</a>
+    </nav>
+    <a class="btn primary" href="https://github.com/muzammil43/space-plasma-physics" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Research · Chungbuk National University</div>
+    <h1>Dependence of EMIC Wave-driven Radiation Belt Electron Precipitation on <em>Electron Energy and Wave Normal Angle</em></h1>
+    <p class="lede">Master of Science thesis, August 2021. A test particle simulation study of how electromagnetic ion cyclotron (EMIC) waves scatter relativistic electrons out of Earth's radiation belts and into the atmosphere.</p>
+    <div class="hero-actions">
+      <a class="btn amber" href="thesis.pdf" target="_blank" rel="noopener">Read the full thesis ↓</a>
+      <a class="btn" href="https://muzammil43.github.io/interactive-math-lessons/">← Back to math portfolio</a>
+    </div>
+  </div>
+
+  <!-- FACTS -->
+  <section>
+    <div class="facts">
+      <div class="fact"><div class="label">Degree</div><p>Master of Science<span>Astronomy &amp; Space Science</span></p></div>
+      <div class="fact"><div class="label">University</div><p>Chungbuk National University<span>Cheongju, South Korea</span></p></div>
+      <div class="fact"><div class="label">Completed</div><p>August 2021<span>Admitted September 2019</span></p></div>
+      <div class="fact"><div class="label">Supervisor</div><p>Prof. Dae-Young Lee<span>Department of Astronomy &amp; Space Science</span></p></div>
+      <div class="fact"><div class="label">Thesis committee</div><p>Prof. Hong-Jun Ahn (chair)<span>Prof. Dae-Young Lee · Prof. Kyung-Chan Kim</span></p></div>
+      <div class="fact"><div class="label">Funding</div><p>Global Korea Scholarship<span>National Institute for International Education (NIIED)</span></p></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section>
+    <div class="sec-head"><div><h2>What the thesis studied</h2></div></div>
+    <p style="max-width:760px;margin:0 0 14px">Earth's radiation belts hold electrons moving at close to the speed of light. When those electrons meet a type of plasma wave called an electromagnetic ion cyclotron (EMIC) wave, the wave can knock them out of their trapped paths and send them raining into the upper atmosphere — a process called precipitation. That loss changes the radiation belts, and the electrons involved are energetic enough to matter for satellites and astronauts.</p>
+    <p style="max-width:760px;margin:0">The question the thesis asked: how does that loss rate depend on the electron's energy, and on the direction the wave is travelling? Earlier work had shown the loss rate is very sensitive to wave frequency for ultra-relativistic electrons. This thesis tested a wider range of energies and wave directions, and worked out the physics behind the pattern — the competition between two nonlinear effects, phase trapping and diffusion, as electrons leave the wave zone.</p>
+  </section>
+
+  <!-- METHODS -->
+  <section>
+    <div class="sec-head"><div><h2>Methods</h2><p>Test particle simulations — follow individual electrons through the wave and count the ones that fall into the loss cone.</p></div></div>
+    <div class="panel"><ul>
+      <li><b>Solved the relativistic equations of motion</b> for electrons under He+ band EMIC waves, using an adaptive step-size Runge-Kutta integrator.</li>
+      <li><b>Three electron energies:</b> 1 MeV and 2 MeV (relativistic) and 5 MeV (ultra-relativistic).</li>
+      <li><b>Near field-aligned pitch angles</b> at the equator, 4° to 10°, on the L = 5 field line, where the loss cone is 3.8°.</li>
+      <li><b>Wave normal angles</b> of 0°, 10°, 30° and 50°, with wave amplitude 1% of the background magnetic field.</li>
+      <li><b>Loss rate</b> measured by launching 48 electrons per pitch angle with different initial phases and counting how many were scattered into the loss cone by the time they left the wave zone.</li>
+    </ul></div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section>
+    <div class="sec-head"><div><h2>Key findings</h2><p>Four results, all from the simulations.</p></div></div>
+    <ol class="findings">
+      <li><b>The loss rate is sharply peaked in frequency.</b><p>For a given energy, the loss rate is highest at one specific wave frequency and falls away considerably on either side — confirming the sensitive frequency dependence reported by Lee (2021) and extending it to more energies and wave directions.</p></li>
+      <li><b>The peak moves with electron energy.</b><p>For the 1 MeV and 2 MeV electrons, the peak loss rate shifts to higher frequencies, closer to the local He+ gyrofrequency. For the 5 MeV ultra-relativistic electrons, the peak occurs at lower frequencies.</p></li>
+      <li><b>Wave direction matters most at the highest energy.</b><p>The loss rate's dependence on wave normal angle is most remarkable for the 5 MeV case: as the wave normal angle grows, the peak loss rate shifts to higher frequencies.</p></li>
+      <li><b>Loss happens when trapping wins over diffusion.</b><p>Analyzing the electron trajectories showed that loss-cone scattering is most likely when the nonlinear phase-trapping effect is significant and the advective pitch-angle change is smaller than the diffusive pitch-angle change near the exit latitude of the wave zone. That balance between advection and diffusion depends on electron energy, wave normal angle, and wave frequency.</p></li>
+    </ol>
+  </section>
+
+  <!-- FIGURES -->
+  <section>
+    <div class="sec-head"><div><h2>From the thesis</h2><p>Two results plots, as published in the thesis.</p></div></div>
+    <div class="figgrid">
+      <figure>
+        <img src="figures/fig-loss-rates.png" alt="Loss rate in percent versus wave frequency for 1, 2 and 5 MeV electrons" />
+        <figcaption><b>Figure 1 — Loss rate vs wave frequency (thesis Figure 4-10).</b> Loss rate in % vs frequency ω(Ωp) for 1 MeV, 2 MeV and 5 MeV electrons at wave normal angle 0° and wave amplitude 1%. The peak shifts to higher frequencies for lower energies: about 0.230 Ωp for 5 MeV, 0.235 Ωp for 2 MeV, and 0.245 Ωp for 1 MeV.</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/fig-wna.png" alt="Loss rate in percent versus wave frequency for 1 MeV electrons at four wave normal angles" />
+        <figcaption><b>Figure 2 — Loss rate vs wave frequency across wave normal angles (thesis Figure 5-1).</b> Loss rate in % vs frequency ω(Ωp) for 1 MeV electrons at wave normal angles of 0°, 10°, 30° and 50°, wave amplitude 1%. The curves shift and change shape as the wave direction changes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- WHY TEACHING -->
+  <section>
+    <div class="sec-head"><div><h2>Why this matters for teaching</h2></div></div>
+    <p style="max-width:760px;margin:0 0 14px">The research trained me to test an idea with a simulation before trusting a rule — to run the numbers, look at the trajectories, and let the result argue. That is the same habit my lessons are built on: students drag a triangle, move a slider, and watch what breaks before anyone states the postulate. Computational modeling, quantitative reasoning, and comfort with real data are not separate from my teaching. They are what the teaching is made of.</p>
+    <p style="max-width:760px;margin:0">In a physics or astronomy classroom, this background means I can teach more than the formula: the radiation belts, wave-particle interaction, and numerical methods are things I have actually worked with, and I can show students how a physicist turns a question into a calculation.</p>
+  </section>
+
+  <!-- THESIS CTA -->
+  <section>
+    <div class="callout">
+      <h2>Read the full thesis</h2>
+      <p>Master's thesis, Chungbuk National University, August 2021 — 103 pages. Supervised by Prof. Dae-Young Lee. The PDF conversion drops some displayed equations, so the Word file is included for the full version.</p>
+      <a class="btn amber" href="thesis.pdf" target="_blank" rel="noopener">Download thesis.pdf ↓</a>
+      <a class="btn" href="thesis.docx" target="_blank" rel="noopener">Download thesis.docx ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© Muhammad Muzammil · Liverpool, New York</span>
+  <span><a href="https://github.com/muzammil43/space-plasma-physics" target="_blank" rel="noopener">GitHub Repo</a> &nbsp;·&nbsp; <a href="https://github.com/muzammil43" target="_blank" rel="noopener">GitHub Profile</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/muhammad-muzammil-864243108/" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+</body>
+</html>
+
